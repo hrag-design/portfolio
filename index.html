@@ -47,8 +47,8 @@ nav a:hover{color:var(--mute)}
 .work-h p{color:var(--mute);max-width:30ch;text-align:right}
 .reel{position:relative}
 .reel .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
-.track{display:flex;gap:1px;padding-top:3.4rem;height:100%;will-change:transform}
-.card{flex:0 0 auto;width:min(72vw,62rem);height:100%;position:relative;overflow:hidden;background:#1a1a1a}
+.track{display:flex;gap:var(--pad);align-items:center;padding:3.4rem var(--pad) 0;height:100%;will-change:transform}
+.card{flex:0 0 auto;width:min(78vw,calc((100vh - 7rem) * 16 / 9));aspect-ratio:16/9;position:relative;overflow:hidden;background:#1a1a1a}
 .card img,.card video{position:absolute;inset:0;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card video{object-fit:contain}
 
@@ -63,9 +63,9 @@ nav a:hover{color:var(--mute)}
 
 /* chapters */
 .chapter{border-top:1px solid var(--line)}
-.ch-head{aspect-ratio:16/9;max-height:100vh;width:100%;position:relative;overflow:hidden;background:#0c0c0c}
+.ch-head{aspect-ratio:16/9;width:100%;position:relative;overflow:hidden;background:#0c0c0c}
 .ch-img{position:absolute;inset:0;overflow:hidden}
-.ch-img .fg{transform:translateY(calc(var(--p,0) * 3%))}
+.ch-img .fg{transform:scale(1.06) translateY(calc(var(--p,0) * 2%))}
 .ch-img img,.ch-img video{height:100%}
 .ch-img video{object-fit:contain}
 .ch-head::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
@@ -160,7 +160,8 @@ footer .mail:hover{border-color:var(--fg)}
   .reel{height:auto!important}
   .reel .st{position:static;height:auto}
   .track{flex-direction:column;transform:none!important;padding-top:0;gap:1px}
-  .card,.card.text{width:100%;height:auto;aspect-ratio:4/5}
+  .card,.card.text{width:100%;height:auto;aspect-ratio:16/9}
+  .track{padding:0}
   .ch-body,.rappit,.svc,.about,.pg-h{grid-template-columns:1fr}
   .ch-body aside,.gallery,.rappit .l,.rappit .r,.svc h2,.svc ul,.about .ph,.about .tx,.pg-h h2,.pg-h p{grid-column:1 / -1}
   .ch-body aside{position:static}
@@ -212,18 +213,18 @@ footer .mail:hover{border-color:var(--fg)}
     <p>Six projects across cloud tech, legal tech, sports media, e-commerce, wine and the public sector.</p>
   </div>
   <section class="reel" aria-label="Project index">
-    <div class="st"><div class="track" id="track"><a class="card" href="#rappit"><img class="bgb" src="img/rappit_mockup.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/rappit_mockup.jpg" width="1672" height="941" alt="The Rappit website on a laptop in a bright, minimal workspace" loading="lazy" decoding="async">
-      <div class="cap"><h3>Rappit</h3><span class="t">Content design, Copy, Interactive demo</span></div></a><a class="card" href="#ampichap"><img class="bgb" src="img/amp_mock.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/amp_mock.jpg" width="2000" height="1125" alt="The Ampichap platform on a laptop on a desk" loading="lazy" decoding="async">
-      <div class="cap"><h3>Ampichap</h3><span class="t">Art direction, Branding, Product design</span></div></a><a class="card" href="#uptv"><img class="bgb" src="img/uptv_1.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/uptv_1.jpg" width="2000" height="1021" alt="United Peoples TV campaign visual" loading="lazy" decoding="async">
-      <div class="cap"><h3>United Peoples TV</h3><span class="t">Content strategy, Scriptwriting, Video</span></div></a><a class="card" href="#paws"><img class="bgb" src="img/paw_hero.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/paw_hero.jpg" width="1920" height="1080" alt="Penthouse Paws smart feeders in a living room" loading="lazy" decoding="async">
-      <div class="cap"><h3>Penthouse Paws</h3><span class="t">E-commerce, Product visuals, Video</span></div></a><a class="card" href="#eu"><img class="bgb" src="img/eu_event.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/eu_event.jpg" width="1280" height="855" alt="EU regional conference in Armenia with EU and Armenian flags" loading="lazy" decoding="async">
-      <div class="cap"><h3>EU Delegation to Armenia</h3><span class="t">Motion graphics, Social, Event branding</span></div></a><a class="card" href="#keush"><img class="bgb" src="img/pg_bottle.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/pg_bottle.jpg" width="2000" height="911" alt="Keush sub-brand bottle at sunset" loading="lazy" decoding="async">
+    <div class="st"><div class="track" id="track"><a class="card" href="#rappit"><img class="fg cov" src="img/rappit_mockup.jpg" width="1672" height="941" alt="The Rappit website on a laptop in a bright, minimal workspace" loading="lazy" decoding="async">
+      <div class="cap"><h3>Rappit</h3><span class="t">Content design, Copy, Interactive demo</span></div></a><a class="card" href="#ampichap"><img class="fg cov" src="img/amp_mock.jpg" width="2000" height="1125" alt="The Ampichap platform on a laptop on a desk" loading="lazy" decoding="async">
+      <div class="cap"><h3>Ampichap</h3><span class="t">Art direction, Branding, Product design</span></div></a><a class="card" href="#uptv"><img class="fg cov" src="img/uptv_wide.jpg" width="1672" height="941" alt="United Peoples TV campaign visual" loading="lazy" decoding="async">
+      <div class="cap"><h3>United Peoples TV</h3><span class="t">Content strategy, Scriptwriting, Video</span></div></a><a class="card" href="#paws"><img class="fg cov" src="img/paws_wide.jpg" width="1672" height="941" alt="Penthouse Paws smart feeders in a living room" loading="lazy" decoding="async">
+      <div class="cap"><h3>Penthouse Paws</h3><span class="t">E-commerce, Product visuals, Video</span></div></a><a class="card" href="#eu"><img class="fg cov" src="img/eu_wide.jpg" width="1280" height="720" alt="EU regional conference in Armenia with EU and Armenian flags" loading="lazy" decoding="async">
+      <div class="cap"><h3>EU Delegation to Armenia</h3><span class="t">Motion graphics, Social, Event branding</span></div></a><a class="card" href="#keush"><img class="fg cov" src="img/keush_wide.jpg" width="1672" height="941" alt="Keush sub-brand bottle at sunset" loading="lazy" decoding="async">
       <div class="cap"><h3>Keush</h3><span class="t">Brand materials, Editorial, Social</span></div></a></div></div>
   </section>
 
   
 <section class="chapter" id="rappit" data-name="Rappit">
-  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/rappit_mockup.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/rappit_mockup.jpg" width="1672" height="941" alt="The Rappit website on a laptop in a bright, minimal workspace" loading="lazy" decoding="async"></div>
+  <div class="ch-head"><div class="ch-img"><img class="fg cov" src="img/rappit_mockup.jpg" width="1672" height="941" alt="The Rappit website on a laptop in a bright, minimal workspace" loading="lazy" decoding="async"></div>
     <div class="ch-title"><h2>Rappit</h2><span class="t">Content design, Copy, Interactive demo</span></div></div>
   <div class="ch-body">
     <aside><dl><dt>Role</dt><dd>Senior content designer</dd><dt>Sector</dt><dd>Agentic development platform, Google Cloud partner</dd><dt>Year</dt><dd>2025 to now</dd></dl>
@@ -232,7 +233,7 @@ footer .mail:hover{border-color:var(--fg)}
   </div>
 </section>
 <section class="chapter" id="ampichap" data-name="Ampichap">
-  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/amp_mock.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/amp_mock.jpg" width="2000" height="1125" alt="The Ampichap platform on a laptop on a desk" loading="lazy" decoding="async"></div>
+  <div class="ch-head"><div class="ch-img"><img class="fg cov" src="img/amp_mock.jpg" width="2000" height="1125" alt="The Ampichap platform on a laptop on a desk" loading="lazy" decoding="async"></div>
     <div class="ch-title"><h2>Ampichap</h2><span class="t">Art direction, Branding, Product design</span></div></div>
   <div class="ch-body">
     <aside><dl><dt>Role</dt><dd>Art director and senior designer</dd><dt>Sector</dt><dd>Legal tech startup</dd><dt>Year</dt><dd>2021 to 2023</dd></dl>
@@ -241,7 +242,7 @@ footer .mail:hover{border-color:var(--fg)}
   </div>
 </section>
 <section class="chapter" id="uptv" data-name="United Peoples TV">
-  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/uptv_1.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/uptv_1.jpg" width="2000" height="1021" alt="United Peoples TV campaign visual" loading="lazy" decoding="async"></div>
+  <div class="ch-head"><div class="ch-img"><img class="fg cov" src="img/uptv_wide.jpg" width="1672" height="941" alt="United Peoples TV campaign visual" loading="lazy" decoding="async"></div>
     <div class="ch-title"><h2>United Peoples TV</h2><span class="t">Content strategy, Scriptwriting, Video</span></div></div>
   <div class="ch-body">
     <aside><dl><dt>Role</dt><dd>Content strategy, scriptwriting and brand identity</dd><dt>Sector</dt><dd>Sports media</dd><dt>Year</dt><dd>2023</dd></dl>
@@ -250,7 +251,7 @@ footer .mail:hover{border-color:var(--fg)}
   </div>
 </section>
 <section class="chapter" id="paws" data-name="Penthouse Paws">
-  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/paw_hero.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/paw_hero.jpg" width="1920" height="1080" alt="Penthouse Paws smart feeders in a living room" loading="lazy" decoding="async"></div>
+  <div class="ch-head"><div class="ch-img"><img class="fg cov" src="img/paws_wide.jpg" width="1672" height="941" alt="Penthouse Paws smart feeders in a living room" loading="lazy" decoding="async"></div>
     <div class="ch-title"><h2>Penthouse Paws</h2><span class="t">E-commerce, Product visuals, Video</span></div></div>
   <div class="ch-body">
     <aside><dl><dt>Role</dt><dd>Marketing content, visuals and video</dd><dt>Sector</dt><dd>Smart pet products</dd><dt>Year</dt><dd>2025</dd></dl>
@@ -259,7 +260,7 @@ footer .mail:hover{border-color:var(--fg)}
   </div>
 </section>
 <section class="chapter" id="eu" data-name="EU Delegation to Armenia">
-  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/eu_event.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/eu_event.jpg" width="1280" height="855" alt="EU regional conference in Armenia with EU and Armenian flags" loading="lazy" decoding="async"></div>
+  <div class="ch-head"><div class="ch-img"><img class="fg cov" src="img/eu_wide.jpg" width="1280" height="720" alt="EU regional conference in Armenia with EU and Armenian flags" loading="lazy" decoding="async"></div>
     <div class="ch-title"><h2>EU Delegation to Armenia</h2><span class="t">Motion graphics, Social, Event branding</span></div></div>
   <div class="ch-body">
     <aside><dl><dt>Role</dt><dd>Designer at DeeM Communications</dd><dt>Sector</dt><dd>Public sector, with DeeM Communications</dd><dt>Year</dt><dd>2020</dd></dl>
@@ -268,7 +269,7 @@ footer .mail:hover{border-color:var(--fg)}
   </div>
 </section>
 <section class="chapter" id="keush" data-name="Keush">
-  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/pg_bottle.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/pg_bottle.jpg" width="2000" height="911" alt="Keush sub-brand bottle at sunset" loading="lazy" decoding="async"></div>
+  <div class="ch-head"><div class="ch-img"><img class="fg cov" src="img/keush_wide.jpg" width="1672" height="941" alt="Keush sub-brand bottle at sunset" loading="lazy" decoding="async"></div>
     <div class="ch-title"><h2>Keush</h2><span class="t">Brand materials, Editorial, Social</span></div></div>
   <div class="ch-body">
     <aside><dl><dt>Role</dt><dd>Brand materials</dd><dt>Sector</dt><dd>Armenian wine house and its sub-brands</dd><dt>Year</dt><dd>2026</dd></dl>
