@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hrag Karaminassian, content designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--fg:#EDEDEA;--mute:#8B8B87;--line:rgba(237,237,234,.16);--pad:clamp(1rem,2.6vw,2.4rem);--f:"Inter Tight",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f);font-size:1rem;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:auto;background:#1b1b1b}
+:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+::selection{background:var(--fg);color:var(--bg)}
+.n{font-variant-numeric:tabular-nums;color:var(--mute)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.05rem var(--pad);border-bottom:1px solid var(--line);background:rgba(18,18,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:500}
+nav ul{display:flex;gap:clamp(1.2rem,5vw,5.5rem);list-style:none}
+nav a:hover{color:var(--mute)}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;padding:7.5rem var(--pad) 0;display:flex;flex-direction:column}
+.hero h1{font-weight:400;font-size:clamp(2.9rem,8.6vw,9.6rem);line-height:.94;letter-spacing:-.045em;max-width:14ch}
+.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);margin-top:auto;padding:3rem 0 2.2rem}
+.intro p{grid-column:5 / 13;font-size:clamp(1.1rem,1.75vw,1.6rem);line-height:1.28;letter-spacing:-.01em;text-align:justify;text-align-last:left;hyphens:none}
+.intro .k{grid-column:1 / 4;color:var(--mute);align-self:end}
+.bar{display:flex;gap:2.5rem;align-items:center;border-top:1px solid var(--line);padding:1rem 0;font-weight:500}
+.bar .r{margin-left:auto;color:var(--mute)}
+.bar a:hover{color:var(--mute)}
+
+/* reveal */
+.reveal{height:230vh;position:relative}
+.reveal .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.reveal .im{position:absolute;inset:0;clip-path:inset(calc(var(--r,0) * 28%) calc(var(--r,0) * 32%) round calc(var(--r,0) * 4px))}
+.reveal .im img{height:100%;object-fit:cover;transform:scale(calc(1 + var(--r,0) * .25))}
+.reveal .im::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,calc(.25 + (1 - var(--r,0)) * .25))}
+.reveal blockquote{position:relative;z-index:2;font-size:clamp(1.8rem,4.6vw,4.4rem);line-height:1.02;letter-spacing:-.035em;max-width:17ch;text-align:center;padding:0 var(--pad);opacity:var(--q,0);transform:translateY(calc((1 - var(--q,0)) * 2rem))}
+
+/* reel */
+.work-h{display:flex;justify-content:space-between;align-items:end;padding:7rem var(--pad) 1.4rem;border-bottom:1px solid var(--line)}
+.work-h h2{font-weight:400;font-size:clamp(2.2rem,5vw,4.6rem);letter-spacing:-.04em;line-height:1}
+.work-h p{color:var(--mute);max-width:30ch;text-align:right}
+.reel{position:relative}
+.reel .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;gap:1px;padding-top:3.4rem;height:100%;will-change:transform}
+.card{flex:0 0 auto;width:min(72vw,62rem);height:100%;position:relative;overflow:hidden;background:#1a1a1a}
+.card img,.card video{position:absolute;inset:0;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card video{object-fit:contain}
+
+.card::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.cap{position:absolute;left:var(--pad);bottom:var(--pad);z-index:2}
+.cap .n{color:rgba(237,237,234,.75);font-size:.95rem}
+.cap h3{font-weight:400;font-size:clamp(1.8rem,3.4vw,3.2rem);letter-spacing:-.035em;line-height:1.05;margin:.3rem 0 .4rem}
+.cap .t{font-size:1rem;color:rgba(237,237,234,.8)}
+.card.text{width:min(50vw,40rem);background:#1a1a1a;border-left:1px solid var(--line)}
+.card.text::after{display:none}
+.card.text .big{position:absolute;top:calc(var(--pad) + 1rem);left:var(--pad);right:var(--pad);font-size:clamp(2rem,4vw,3.8rem);line-height:1;letter-spacing:-.04em}
+
+/* chapters */
+.chapter{border-top:1px solid var(--line)}
+.ch-head{height:92vh;height:92svh;position:relative;overflow:hidden}
+.ch-img{position:absolute;inset:0;overflow:hidden}
+.ch-img .fg{transform:translateY(calc(var(--p,0) * 3%))}
+.ch-img img,.ch-img video{height:100%}
+.ch-img video{object-fit:contain}
+.ch-head::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+.ch-title{position:absolute;left:var(--pad);bottom:var(--pad);right:var(--pad);z-index:2}
+.ch-title h2{font-weight:400;font-size:clamp(2.6rem,8vw,8.4rem);letter-spacing:-.05em;line-height:.92;margin:.4rem 0 .6rem}
+.ch-title .t{color:rgba(237,237,234,.82)}
+.ch-body{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);padding:var(--pad)}
+.ch-body aside{grid-column:1 / 5;position:sticky;top:5rem;align-self:start;padding-top:1rem}
+aside dl{display:grid;grid-template-columns:5.5rem 1fr;gap:.5rem 1rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+aside dt{color:var(--mute)}
+.desc{font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.32;letter-spacing:-.01em;margin:1.4rem 0 0;max-width:34ch}
+.stats{display:grid;gap:0;margin-top:1.8rem;border-top:1px solid var(--line)}
+.stat{display:flex;align-items:baseline;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.stat b{font-weight:400;font-size:clamp(2.2rem,3.6vw,3.4rem);letter-spacing:-.04em;line-height:1;min-width:6ch;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute)}
+.note{margin-top:1.2rem;color:var(--mute)}
+.gallery{grid-column:5 / 13;display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding-top:1rem}
+.g{overflow:hidden}
+.g.wide{grid-column:1 / -1}
+.g img,.g video{transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1);clip-path:inset(100% 0 0 0);transform:scale(1.08)}
+.g.in img,.g.in video{clip-path:inset(0 0 0 0);transform:none}
+.rappit{padding:6rem var(--pad) 7rem;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);border-top:1px solid var(--line)}
+.rappit .l{grid-column:1 / 5}
+.rappit h2{font-weight:400;font-size:clamp(2.6rem,6vw,6rem);letter-spacing:-.05em;line-height:.92;margin:.4rem 0 1rem}
+.rappit .r{grid-column:5 / 13}
+.rappit .r p.big{font-size:clamp(1.6rem,3.2vw,3rem);line-height:1.08;letter-spacing:-.035em;max-width:22ch}
+.rappit ul{list-style:none;margin-top:2.4rem;border-top:1px solid var(--line)}
+.rappit li{padding:.85rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.rappit li span{color:var(--mute)}
+
+.deliv{list-style:none;border-top:1px solid var(--line);margin-top:1.8rem}
+.deliv li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.3}
+.deliv li span{color:var(--mute);white-space:nowrap}
+/* framed: whole image visible over a blurred copy of itself */
+.bgb{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(40px) brightness(.55) saturate(1.1)}
+.fg{position:absolute;inset:0;height:100%;object-fit:contain;background:none}
+.card .bgb,.card .fg{position:absolute}
+.fg.cov{object-fit:cover}
+.card:hover .fg{transform:scale(1.02)}
+/* where am I */
+.now{position:fixed;left:var(--pad);bottom:1rem;z-index:40;font-weight:500;font-size:.95rem;background:rgba(18,18,18,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:.45rem .8rem;border:1px solid var(--line);border-radius:2rem;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;pointer-events:none}
+.now.on{opacity:1;transform:none}
+.now .n{margin-right:.4rem}
+
+/* playground */
+.pg-h{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);padding:8rem var(--pad) 2rem;border-top:1px solid var(--line)}
+.pg-h h2{grid-column:1 / 7;font-weight:400;font-size:clamp(2.2rem,5vw,4.6rem);letter-spacing:-.04em;line-height:1}
+.pg-h p{grid-column:8 / 13;color:var(--mute);align-self:end;max-width:40ch}
+.pg{columns:3;column-gap:var(--pad);padding:0 var(--pad) var(--pad)}
+.pg figure{break-inside:avoid;margin-bottom:var(--pad);overflow:hidden}
+.pg img,.pg video{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pg figure:hover img,.pg figure:hover video{transform:scale(1.03)}
+
+/* services */
+.svc{padding:7rem var(--pad);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad)}
+.svc h2{grid-column:1 / 5;font-weight:500;font-size:1rem}
+.svc ul{grid-column:5 / 13;list-style:none;border-top:1px solid var(--line)}
+.svc li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.svc li b{font-weight:400;font-size:clamp(1.5rem,3.4vw,3rem);letter-spacing:-.035em;line-height:1.05}
+.svc li span{color:var(--mute);text-align:right}
+
+/* about */
+.about{padding:7rem var(--pad);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad)}
+.about .ph{grid-column:1 / 4}
+.about .ph img{aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.about .tx{grid-column:5 / 13}
+.about .tx p{font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.25;letter-spacing:-.015em;max-width:38ch}
+.about .tx p + p{margin-top:1.2rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.cols h3{font-weight:500;font-size:1rem;margin-bottom:.7rem}
+.cols li{list-style:none;color:var(--mute);margin-bottom:.35rem}
+.cols li b{color:var(--fg);font-weight:400;display:block}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:6rem var(--pad) 1.4rem}
+footer .say{color:var(--mute);margin-bottom:1rem}
+footer .mail{display:inline-block;font-size:clamp(2.2rem,8vw,8.6rem);letter-spacing:-.05em;line-height:1;border-bottom:1px solid var(--line);transition:border-color .3s}
+footer .mail:hover{border-color:var(--fg)}
+.f-row{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center;margin-top:5rem;padding-top:1rem;border-top:1px solid var(--line);font-weight:500}
+.f-row .r{margin-left:auto;color:var(--mute);font-weight:400}
+.f-row button{font:inherit;color:var(--fg);background:none;border:1px solid var(--line);border-radius:2rem;padding:.35rem .9rem;cursor:pointer}
+.f-row button:hover{border-color:var(--fg)}
+.f-row a:hover{color:var(--mute)}
+
+@media (max-width:860px){
+  nav ul{gap:1.1rem}
+  .intro p,.intro .k{grid-column:1 / -1}
+  .intro p{text-align:left;text-align-last:left}
+  .bar{gap:1.3rem;flex-wrap:wrap}
+  .work-h{flex-direction:column;align-items:start;gap:1rem}
+  .work-h p{text-align:left}
+  .reel{height:auto!important}
+  .reel .st{position:static;height:auto}
+  .track{flex-direction:column;transform:none!important;padding-top:0;gap:1px}
+  .card,.card.text{width:100%;height:auto;aspect-ratio:4/5}
+  .ch-body,.rappit,.svc,.about,.pg-h{grid-template-columns:1fr}
+  .ch-body aside,.gallery,.rappit .l,.rappit .r,.svc h2,.svc ul,.about .ph,.about .tx,.pg-h h2,.pg-h p{grid-column:1 / -1}
+  .ch-body aside{position:static}
+  .gallery{grid-template-columns:1fr}
+  .about .ph{max-width:14rem}
+  .cols{grid-template-columns:1fr 1fr}
+  .pg{columns:2}
+  .svc li{flex-direction:column;gap:.2rem}
+  .svc li span{text-align:left}
+  .now{display:none}
+  .ch-head{height:auto;aspect-ratio:4/5}
+  .fg.cov{object-fit:contain}
+  nav{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .g img,.g video{clip-path:none;transform:none;transition:none}
+  .ch-img{transform:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="#top">Hrag Karaminassian ©</a>
+  <ul><li><a href="#work">Projects</a></li><li><a href="#contact">Contact</a></li><li><a href="#about">About</a></li></ul>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <h1>Content Designer &amp; Visual Storyteller</h1>
+    <div class="intro">
+      <span class="k">Based in Amsterdam</span>
+      <p>For eight years I've worked with agencies, startups and public institutions to turn complicated products into stories people finish. I write the words, design the visuals and cut the video, so the message, the look and the rhythm come from the same place.</p>
+    </div>
+    <div class="bar">
+      <a href="https://www.linkedin.com/in/hragdesign">LinkedIn</a>
+      <a href="https://hskaraminassian.myportfolio.com/">Behance portfolio</a>
+      <a href="#contact">Email</a>
+      <span class="r">Scroll to discover more</span>
+    </div>
+  </section>
+
+  <div class="work-h" id="work">
+    <h2>Selected projects</h2>
+    <p>Seven projects across cloud tech, legal tech, sport, e-commerce, wine and the public sector.</p>
+  </div>
+  <section class="reel" aria-label="Project index">
+    <div class="st"><div class="track" id="track"><a class="card" href="#rappit"><img class="bgb" src="img/rappit_mockup.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/rappit_mockup.jpg" width="1672" height="941" alt="The Rappit website on a laptop in a bright, minimal workspace" loading="lazy" decoding="async">
+      <div class="cap"><span class="n">[001]</span><h3>Rappit</h3><span class="t">Content design, Copy, Interactive demo</span></div></a><a class="card" href="#ampichap"><img class="bgb" src="img/amp_brand.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/amp_brand.jpg" width="2000" height="1333" alt="Ampichap brand book" loading="lazy" decoding="async">
+      <div class="cap"><span class="n">[002]</span><h3>Ampichap</h3><span class="t">Art direction, Branding, Product design</span></div></a><a class="card" href="#uptv"><img class="bgb" src="img/uptv_1.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/uptv_1.jpg" width="2000" height="1021" alt="United Peoples TV campaign visual" loading="lazy" decoding="async">
+      <div class="cap"><span class="n">[003]</span><h3>United Peoples TV</h3><span class="t">Content strategy, Scriptwriting, Video</span></div></a><a class="card" href="#paws"><img class="bgb" src="img/paw_fountain.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/paw_fountain.jpg" width="2000" height="1000" alt="Smart wireless water fountain product visual" loading="lazy" decoding="async">
+      <div class="cap"><span class="n">[004]</span><h3>Penthouse Paws</h3><span class="t">E-commerce, Product visuals, Video</span></div></a><a class="card" href="#eu"><img class="bgb" src="img/eu_event.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/eu_event.jpg" width="1280" height="855" alt="EU regional conference in Armenia with EU and Armenian flags" loading="lazy" decoding="async">
+      <div class="cap"><span class="n">[005]</span><h3>EU Delegation to Armenia</h3><span class="t">Motion graphics, Social, Event branding</span></div></a><a class="card" href="#keush"><img class="bgb" src="img/pg_bottle.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/pg_bottle.jpg" width="2000" height="911" alt="Keush sub-brand bottle at sunset" loading="lazy" decoding="async">
+      <div class="cap"><span class="n">[006]</span><h3>Keush</h3><span class="t">Brand materials, Editorial, Social</span></div></a><a class="card" href="#dem"><img class="bgb" src="img/soc_dark.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/soc_dark.jpg" width="2000" height="2000" alt="Social campaign posts with reactions" loading="lazy" decoding="async">
+      <div class="cap"><span class="n">[007]</span><h3>Digital Era Media</h3><span class="t">Branding, Social, Video editing</span></div></a></div></div>
+  </section>
+
+  
+<section class="chapter" id="rappit" data-n="001" data-name="Rappit">
+  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/rappit_mockup.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg cov" src="img/rappit_mockup.jpg" width="1672" height="941" alt="The Rappit website on a laptop in a bright, minimal workspace" loading="lazy" decoding="async"></div>
+    <div class="ch-title"><span class="n">[001]</span><h2>Rappit</h2><span class="t">Content design, Copy, Interactive demo</span></div></div>
+  <div class="ch-body">
+    <aside><dl><dt>Role</dt><dd>Senior content designer</dd><dt>Sector</dt><dd>Agentic development platform, Google Cloud partner</dd><dt>Year</dt><dd>2025 to now</dd></dl>
+      <p class="desc">Rappit builds custom ERP, TMS and WMS systems on an agentic development platform. I own its visual and written content, turning serious enterprise technology into something a busy decision-maker understands in thirty seconds.</p><ul class="deliv"><li>Website and marketing copy<span>Writing</span></li><li>Newsletters and partner pitch materials<span>Writing, Design</span></li><li>Campaign assets and videos<span>Design, Video</span></li><li>Interactive demo of the platform<span>Product design</span></li><li>Brand templates and asset libraries for sales teams<span>Systems</span></li></ul></aside>
+    <div class="gallery"><figure class="g wide"><video class="" src="vid/rp_home.mp4" poster="vid/rp_home.jpg" width="1600" height="846" muted loop playsinline preload="none" aria-label="Screen recording of the Rappit homepage"></video></figure><figure class="g half"><img class="" src="img/rp_logo.jpg" width="2000" height="1186" alt="Rappit logo with the line Deliver Outperformance" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/rp_news.jpg" width="1044" height="822" alt="Rappit July newsletter header with the Rappit mascot" loading=lazy decoding="async"></figure><figure class="g wide"><img class="" src="img/rp_app.jpg" width="1996" height="1208" alt="Rappit interactive demo: ideate and build enterprise apps the agentic way" loading=lazy decoding="async"></figure><figure class="g wide"><video class="" src="vid/rp_demo.mp4" poster="vid/rp_demo.jpg" width="1280" height="818" muted loop playsinline preload="none" aria-label="Animated product demo from the Rappit homepage"></video></figure></div>
+  </div>
+</section>
+<section class="chapter" id="ampichap" data-n="002" data-name="Ampichap">
+  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/amp_brand.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/amp_brand.jpg" width="2000" height="1333" alt="Ampichap brand book" loading="lazy" decoding="async"></div>
+    <div class="ch-title"><span class="n">[002]</span><h2>Ampichap</h2><span class="t">Art direction, Branding, Product design</span></div></div>
+  <div class="ch-body">
+    <aside><dl><dt>Role</dt><dd>Art director and senior designer</dd><dt>Sector</dt><dd>Legal tech startup</dd><dt>Year</dt><dd>2021 to 2023</dd></dl>
+      <p class="desc">Ampichap makes US visa applications less daunting. I shaped the brand identity and its voice, designed a product experience that works for lawyers and first-time applicants alike, and ran the launch campaigns.</p><div class="stats"><div class="stat"><b data-to="1500" data-pre="" data-suf="">1,500</b><span>first users in three months</span></div><div class="stat"><b data-to="15" data-pre="+" data-suf="%">+15%</b><span>sign-ups in launch month</span></div><div class="stat"><b data-to="20" data-pre="+" data-suf="%">+20%</b><span>applications in Q2</span></div></div><p class="note">The startup later ended in a successful sale.</p></aside>
+    <div class="gallery"><figure class="g wide"><img class="" src="img/amp_laptop.jpg" width="2000" height="2000" alt="The Ampichap platform on a laptop" loading=lazy decoding="async"></figure><figure class="g wide"><video class="" src="vid/amp_demo.mp4" poster="vid/amp_demo.jpg" width="1280" height="804" muted loop playsinline preload="none" aria-label="Screen recording of the document upload and payment flow"></video></figure><figure class="g wide"><img class="" src="img/amp_app.jpg" width="2000" height="1333" alt="Ampichap mobile screens" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/amp_screen.jpg" width="2000" height="1676" alt="Ampichap dashboard on a desktop mockup" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/amp_logo.jpg" width="1386" height="1386" alt="Ampichap logo" loading=lazy decoding="async"></figure><figure class="g wide"><img class="" src="img/amp_web.jpg" width="2000" height="1387" alt="Ampichap website across devices" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/amp_ai.jpg" width="1298" height="1212" alt="Campaign image for Ampichap" loading=lazy decoding="async"></figure></div>
+  </div>
+</section>
+<section class="chapter" id="uptv" data-n="003" data-name="United Peoples TV">
+  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/uptv_1.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg cov" src="img/uptv_1.jpg" width="2000" height="1021" alt="United Peoples TV campaign visual" loading="lazy" decoding="async"></div>
+    <div class="ch-title"><span class="n">[003]</span><h2>United Peoples TV</h2><span class="t">Content strategy, Scriptwriting, Video</span></div></div>
+  <div class="ch-body">
+    <aside><dl><dt>Role</dt><dd>Content strategy, scriptwriting and brand identity</dd><dt>Sector</dt><dd>Sports media</dd><dt>Year</dt><dd>2023</dd></dl>
+      <p class="desc">A community channel for Manchester United supporters. I sharpened its identity, wrote and edited short and long-form video, and adapted every story to the platform it lived on.</p><div class="stats"><div class="stat"><b data-to="100" data-pre="" data-suf="K">100K</b><span>new TikTok followers</span></div><div class="stat"><b data-to="2" data-pre="" data-suf="×">2×</b><span>Twitter followers</span></div><div class="stat"><b data-to="29" data-pre="" data-suf=".1K">29.1K</b><span>likes on a single Instagram post</span></div></div></aside>
+    <div class="gallery"><figure class="g wide"><img class="" src="img/uptv_growth.jpg" width="2000" height="1021" alt="Growth across platforms, 2022 to 2024" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/uptv_deligt.jpg" width="1214" height="1516" alt="Instagram post on Matthijs de Ligt returning from injury" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/uptv_collage.jpg" width="1202" height="1508" alt="Social posts for United Peoples TV" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/uptv_logo.jpg" width="816" height="895" alt="United Peoples TV logo" loading=lazy decoding="async"></figure></div>
+  </div>
+</section>
+<section class="chapter" id="paws" data-n="004" data-name="Penthouse Paws">
+  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/paw_fountain.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg cov" src="img/paw_fountain.jpg" width="2000" height="1000" alt="Smart wireless water fountain product visual" loading="lazy" decoding="async"></div>
+    <div class="ch-title"><span class="n">[004]</span><h2>Penthouse Paws</h2><span class="t">E-commerce, Product visuals, Video</span></div></div>
+  <div class="ch-body">
+    <aside><dl><dt>Role</dt><dd>Marketing content, visuals and video</dd><dt>Sector</dt><dd>Smart pet products</dd><dt>Year</dt><dd>2025</dd></dl>
+      <p class="desc">Smart pet products with a premium feel. I turned product features into Amazon listings, social creatives and promo edits, each one built to explain a single benefit at a glance.</p></aside>
+    <div class="gallery"><figure class="g half"><img class="" src="img/paw_duo.jpg" width="1080" height="1080" alt="Two Penthouse Paws feeders in a living room" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/paw_feeder.jpg" width="1000" height="1000" alt="Smart feeder with feeding statistics overlay" loading=lazy decoding="async"></figure><figure class="g wide"><img class="" src="img/paw_amazon.jpg" width="1920" height="1920" alt="Amazon listing image set" loading=lazy decoding="async"></figure><figure class="g wide"><img class="" src="img/paw_quiet.jpg" width="1920" height="1080" alt="Runs whisper-quiet, product visual" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/paw_app.jpg" width="1920" height="1920" alt="Penthouse Paws app on a phone" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/paw_logo.jpg" width="1210" height="1224" alt="Penthouse Paws wordmark" loading=lazy decoding="async"></figure><figure class="g wide"><img class="" src="img/paw_visual.jpg" width="2000" height="1000" alt="Website hero for Penthouse Paws" loading=lazy decoding="async"></figure></div>
+  </div>
+</section>
+<section class="chapter" id="eu" data-n="005" data-name="EU Delegation to Armenia">
+  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/eu_event.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/eu_event.jpg" width="1280" height="855" alt="EU regional conference in Armenia with EU and Armenian flags" loading="lazy" decoding="async"></div>
+    <div class="ch-title"><span class="n">[005]</span><h2>EU Delegation to Armenia</h2><span class="t">Motion graphics, Social, Event branding</span></div></div>
+  <div class="ch-body">
+    <aside><dl><dt>Role</dt><dd>Designer at DeeM Communications</dd><dt>Sector</dt><dd>Public sector, with DeeM Communications</dd><dt>Year</dt><dd>2020</dd></dl>
+      <p class="desc">Visual communication for the European Union Delegation to Armenia: animated infographics for Armenian television, social content, print, event branding and UI design.</p></aside>
+    <div class="gallery"><figure class="g wide"><video class="" src="vid/eu_anim.mp4" poster="vid/eu_anim.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Animated EU infographic"></video></figure><figure class="g half"><video class="" src="vid/eu_italy.mp4" poster="vid/eu_italy.jpg" width="900" height="900" muted loop playsinline preload="none" aria-label="Animated map of Italy for an EU social series"></video></figure><figure class="g half"><video class="" src="vid/eu_lux.mp4" poster="vid/eu_lux.jpg" width="900" height="900" muted loop playsinline preload="none" aria-label="Animated map of Luxembourg for National Day"></video></figure><figure class="g half"><img class="" src="img/eu_water.jpg" width="2000" height="2000" alt="World Water Day post" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/eu_medical.jpg" width="2000" height="2000" alt="Thank-you post for medical workers" loading=lazy decoding="async"></figure><figure class="g wide"><img class="" src="img/eu_phones.jpg" width="2000" height="2000" alt="EU social content on phones" loading=lazy decoding="async"></figure><figure class="g wide"><video class="" src="vid/eu_parev.mp4" poster="vid/eu_parev.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Animated EU social greeting"></video></figure><figure class="g wide"><img class="" src="img/pg_names.jpg" width="2000" height="1623" alt="Name cards for the Armenia Girls Job Shadowing programme" loading=lazy decoding="async"></figure></div>
+  </div>
+</section>
+<section class="chapter" id="keush" data-n="006" data-name="Keush">
+  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/pg_bottle.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg cov" src="img/pg_bottle.jpg" width="2000" height="911" alt="Keush sub-brand bottle at sunset" loading="lazy" decoding="async"></div>
+    <div class="ch-title"><span class="n">[006]</span><h2>Keush</h2><span class="t">Brand materials, Editorial, Social</span></div></div>
+  <div class="ch-body">
+    <aside><dl><dt>Role</dt><dd>Brand materials</dd><dt>Sector</dt><dd>Armenian wine house and its sub-brands</dd><dt>Year</dt><dd>2026</dd></dl>
+      <p class="desc">Keush and its sub-brands make wine in the high mountains of Armenia. I designed brand materials, catalogues and social content across the family of labels, letting wine culture, typography and restraint do the talking.</p></aside>
+    <div class="gallery"><figure class="g wide"><img class="" src="img/k_books.jpg" width="2000" height="1500" alt="Keush brand books" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/k_bottle.jpg" width="704" height="1240" alt="Keush bottle" loading=lazy decoding="async"></figure><figure class="g half"><img class="" src="img/k_crate.jpg" width="1600" height="1068" alt="A Keush crate of grapes in the vineyard" loading=lazy decoding="async"></figure><figure class="g wide"><img class="" src="img/pg_poster.jpg" width="2000" height="2000" alt="Wine catalogue spread for a Keush sub-brand" loading=lazy decoding="async"></figure><figure class="g half"><video class="" src="vid/pg_winefest.mp4" poster="vid/pg_winefest.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Wine festival social video"></video></figure><figure class="g half"><img class="" src="img/pg_books.jpg" width="2000" height="2000" alt="Wine catalogue on marble" loading=lazy decoding="async"></figure></div>
+  </div>
+</section>
+<section class="chapter" id="dem" data-n="007" data-name="Digital Era Media">
+  <div class="ch-head"><div class="ch-img"><img class="bgb" src="img/soc_dark.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="img/soc_dark.jpg" width="2000" height="2000" alt="Social campaign posts with reactions" loading="lazy" decoding="async"></div>
+    <div class="ch-title"><span class="n">[007]</span><h2>Digital Era Media</h2><span class="t">Branding, Social, Video editing</span></div></div>
+  <div class="ch-body">
+    <aside><dl><dt>Role</dt><dd>Senior designer</dd><dt>Sector</dt><dd>Creative agency, Los Angeles</dd><dt>Year</dt><dd>2023 to now</dd></dl>
+      <p class="desc">Global branding and marketing for agency clients, from concept to delivery with cross-functional teams: identities, social campaigns, web and a lot of video.</p><div class="stats"><div class="stat"><b data-to="1" data-pre="" data-suf="M+">1M+</b><span>views across 20+ edited videos</span></div><div class="stat"><b data-to="30" data-pre="+" data-suf="%">+30%</b><span>repeat business</span></div><div class="stat"><b data-to="20" data-pre="+" data-suf="%">+20%</b><span>engagement rate</span></div></div></aside>
+    <div class="gallery"><figure class="g wide"><img class="" src="img/soc_blue.jpg" width="2000" height="2000" alt="Social campaign layout" loading=lazy decoding="async"></figure></div>
+  </div>
+</section>
+
+  <section class="svc" aria-label="Services">
+    <h2>What I do</h2>
+    <ul>
+      <li><b>Content strategy and copy</b><span>Rappit, United Peoples TV</span></li>
+      <li><b>Branding and identity</b><span>Ampichap, Keush, Digital Era Media</span></li>
+      <li><b>Video editing and motion</b><span>EU Delegation, United Peoples TV</span></li>
+      <li><b>Social and campaign design</b><span>Penthouse Paws, EU Delegation</span></li>
+      <li><b>Product design and prototyping</b><span>Ampichap, Rappit</span></li>
+      <li><b>AI storytelling</b><span>Runway, Midjourney, Synthesia</span></li>
+    </ul>
+  </section>
+
+  <section class="about" id="about">
+    <div class="ph"><img src="img/hrag.jpg" width="400" height="400" alt="Portrait of Hrag Karaminassian" loading="lazy"></div>
+    <div class="tx">
+      <p>I'm Hrag, a designer who writes and a writer who edits video. I studied graphic design at Notre Dame University in Lebanon, and I've since worked across Lebanon, Armenia, the US and the Netherlands.</p>
+      <p>Off the clock I make posters for social causes, take photographs, and do the occasional stand-up set, which is the fastest way I know to learn what lands.</p>
+      <div class="cols">
+        <div><h3>Experience</h3><ul>
+          <li><b>Rappit.io</b>Senior content designer, 2025 to now</li>
+          <li><b>Digital Era Media</b>Senior designer, 2023 to now</li>
+          <li><b>Ampichap</b>Art director, 2021 to 2023</li></ul></div>
+        <div><h3>Languages</h3><ul>
+          <li><b>English</b>Native</li><li><b>French and Arabic</b>Full professional</li><li><b>Dutch</b>Learning</li></ul></div>
+        <div><h3>Recognition</h3><ul>
+          <li><b>Poster competition winner</b>FAAD, Notre Dame University, 2016</li>
+          <li><b>Photographers award</b>Lebanese Youth Association</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <p class="say">Have a story that needs telling?</p>
+  <a class="mail" href="mailto:hragdesign@gmail.com">hragdesign@gmail.com</a>
+  <div class="f-row">
+    <button type="button" id="copy">Copy email</button>
+    <a href="https://www.linkedin.com/in/hragdesign">LinkedIn</a>
+    <a href="https://hskaraminassian.myportfolio.com/">Behance portfolio</a>
+    <span class="r">Amsterdam, © 2026</span>
+  </div>
+</footer>
+
+<div class="now" id="now" aria-hidden="true"><span class="n"></span><span class="nm"></span></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prog = el => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+  const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+
+  const reveal = $('.reveal'), rv = reveal && reveal.querySelector('.st');
+  const reel = $('.reel'), track = $('#track');
+  const heads = $$('.ch-head'), chapters = $$('.chapter');
+  const now = $('#now');
+  const desktop = () => innerWidth > 860;
+
+  function sizeReel(){
+    if (!desktop()) { reel.style.height = ''; return; }
+    const extra = track.scrollWidth - innerWidth;
+    reel.style.height = (innerHeight + extra) + 'px';
+  }
+
+  function frame(){
+    // reveal: inset image grows to full bleed, then the line appears
+    if (reveal) {
+      const p = prog(reveal);
+      const r = reduce ? 0 : 1 - clamp(p / .55);
+      rv.style.setProperty('--r', r.toFixed(4));
+      rv.style.setProperty('--q', clamp((p - .5) / .25).toFixed(3));
+    }
+
+    // horizontal project index
+    if (desktop()) track.style.transform = `translateX(${-prog(reel) * (track.scrollWidth - innerWidth)}px)`;
+
+    // chapter head parallax
+    if (!reduce) heads.forEach(h => {
+      const b = h.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > innerHeight) return;
+      h.firstElementChild.style.setProperty('--p', ((b.top + b.height/2 - innerHeight/2) / innerHeight).toFixed(3));
+    });
+
+    // current chapter label
+    let cur = null;
+    for (const c of chapters) { const b = c.getBoundingClientRect(); if (b.top < innerHeight * .5 && b.bottom > innerHeight * .5) cur = c; }
+    if (cur) { now.querySelector('.n').textContent = `[${cur.dataset.n}]`; now.querySelector('.nm').textContent = cur.dataset.name; }
+    now.classList.toggle('on', !!cur);
+  }
+  let q = false;
+  const tick = () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; frame(); }); } };
+  addEventListener('scroll', tick, {passive:true});
+  addEventListener('resize', () => { sizeReel(); tick(); });
+  addEventListener('load', () => { sizeReel(); tick(); });
+  sizeReel(); frame();
+
+  // gallery reveals + stat counts + video play/pause
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), {rootMargin:'0px 0px -12% 0px'});
+  $$('.g').forEach(g => io.observe(g));
+
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    so.unobserve(e.target);
+    const b = e.target, to = +b.dataset.to, pre = b.dataset.pre, suf = b.dataset.suf;
+    if (reduce) return;
+    const t0 = performance.now(), d = 1400;
+    const step = t => { const k = clamp((t - t0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      b.textContent = pre + v.toLocaleString('en-US') + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), {threshold:.6});
+  $$('.stat b').forEach(b => so.observe(b));
+
+  const vo = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(()=>{}); } else v.pause();
+  }), {threshold:.25});
+  $$('video').forEach(v => vo.observe(v));
+
+  $('#copy').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText('hragdesign@gmail.com'); b.textContent = 'Email copied'; }
+    catch { b.textContent = 'Select the address to copy it'; }
+    setTimeout(() => b.textContent = 'Copy email', 2500);
+  });
+})();
+</script>
+</body>
+</html>
