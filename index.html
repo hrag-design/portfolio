@@ -28,13 +28,7 @@ nav a:hover{color:var(--mute)}
 .hero > *:not(canvas){position:relative;z-index:1}
 #ink{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .hero h1 .w{white-space:nowrap;display:inline-block}
-.hero h1 .l{display:inline-block;transition:color .5s ease,transform .5s cubic-bezier(.3,1.7,.5,1)}
-.hero h1 .l.on{transform:translateY(-.04em)}
-.game{margin-top:1.4rem;color:var(--mute);font-size:.95rem;display:flex;gap:.8rem;align-items:center;min-height:1.5rem}
-.game .meter{width:7rem;height:2px;background:var(--line);position:relative;overflow:hidden}
-.game .meter i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#3B7BE8,#2FB3A3,#F2C14E,#E5484D);transition:width .3s}
-.game.done{color:var(--fg)}
-.game a{text-decoration:underline;text-underline-offset:4px}
+.hero h1 .l{display:inline-block}
 .hero h1{font-weight:400;font-size:clamp(2.9rem,8.6vw,9.6rem);line-height:.94;letter-spacing:-.045em;max-width:14ch}
 .intro{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);margin-top:auto;padding:3rem 0 2.2rem}
 .intro p{grid-column:5 / 12;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.3;letter-spacing:-.01em;max-width:38ch}
@@ -207,7 +201,6 @@ footer .mail:hover{border-color:var(--fg)}
   <section class="hero">
     <canvas id="ink" aria-hidden="true"></canvas>
     <h1 id="headline" aria-label="Content Designer &amp; Visual Storyteller">Content Designer &amp; Visual Storyteller</h1>
-    <p class="game" id="game" aria-live="polite"><span class="meter" aria-hidden="true"><i></i></span><span class="msg">Move over the headline to colour it in</span></p>
     <div class="intro">
       <span class="k">Based in Amsterdam</span>
       <p>I'm a designer and visual storyteller. I help brands and products explain themselves through identity, words and motion, so every piece tells the same clear story.</p>
@@ -411,78 +404,60 @@ footer .mail:hover{border-color:var(--fg)}
   }), {threshold:.25});
   $$('video').forEach(v => vo.observe(v));
 
-  // ---- colour game on the landing page ----
+  // ---- light that follows the cursor on the landing page ----
   (() => {
-    const hero = $('.hero'), cv = $('#ink'), h1 = $('#headline'), game = $('#game');
-    const msg = game.querySelector('.msg'), bar = game.querySelector('.meter i');
-    const C = ['#3B7BE8','#2FB3A3','#F2C14E','#E5484D','#8C6CF2','#F08A4B'];
-    // letters
+    const hero = $('.hero'), cv = $('#ink'), h1 = $('#headline');
+    const C = [[59,123,232],[47,179,163],[242,193,78],[229,72,77],[140,108,242]]; // project colours
     const words = h1.textContent.split(' ');
     h1.textContent = '';
-    const letters = [];
+    const L = [];
     words.forEach((w, wi) => {
       const ws = document.createElement('span'); ws.className = 'w'; ws.setAttribute('aria-hidden','true');
-      [...w].forEach(ch => { const s = document.createElement('span'); s.className = 'l'; s.textContent = ch; ws.append(s); letters.push(s); });
+      [...w].forEach(ch => { const s = document.createElement('span'); s.className = 'l'; s.textContent = ch; ws.append(s); L.push({el: s, x: 0, y: 0, k: 0, c: [237,237,234]}); });
       h1.append(ws); if (wi < words.length - 1) h1.append(' ');
     });
-    let lit = 0, done = false;
-    const total = letters.length;
-    const update = () => {
-      bar.style.width = (lit / total * 100) + '%';
-      if (!done) msg.textContent = lit ? `${lit} of ${total} letters coloured` : 'Move over the headline to colour it in';
+    const ctx = cv.getContext('2d'); let W = 0, H = 0; const dpr = Math.min(2, devicePixelRatio || 1);
+    const measure = () => {
+      const r = hero.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      L.forEach(l => { const b = l.el.getBoundingClientRect(); l.x = b.left - r.left + b.width / 2; l.y = b.top - r.top + b.height / 2; });
     };
-    // ink trail
-    const ctx = cv.getContext('2d'); let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1);
-    const size = () => { const r = hero.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); };
-    size(); addEventListener('resize', size);
-    const P = []; let ci = 0, lx = null, ly = null, running = false;
-    const spawn = (x, y, n, speed, big) => {
-      for (let i = 0; i < n; i++) {
-        const a = Math.random() * Math.PI * 2, v = Math.random() * speed;
-        P.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (big ? 1.5 : 0), r: (big ? 10 : 12) + Math.random() * (big ? 26 : 22), c: C[(ci + i) % C.length], life: 1});
-      }
-      if (P.length > 600) P.splice(0, P.length - 600);
-      if (!running) { running = true; requestAnimationFrame(tick); }
-    };
-    const tick = () => {
+    measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
+    let tx = -999, ty = -999, x = -999, y = -999, hue = 0, energy = 0, inside = false, running = false;
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const col = h => { const i = Math.floor(h) % C.length, j = (i + 1) % C.length; return mix(C[i], C[j], h % 1); };
+    const frame = () => {
+      x += (tx - x) * .08; y += (ty - y) * .08;
+      energy += ((inside ? 1 : 0) - energy) * .04;
+      const c = col(hue), c2 = col(hue + 1.6);
       ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-      for (let i = P.length - 1; i >= 0; i--) {
-        const p = P[i]; p.x += p.vx; p.y += p.vy; p.vx *= .96; p.vy *= .96; p.life -= .012;
-        if (p.life <= 0) { P.splice(i, 1); continue; }
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, p.c + Math.round(p.life * 140).toString(16).padStart(2,'0'));
-        g.addColorStop(1, p.c + '00');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      if (energy > .01) {
+        const R = Math.max(W, H) * .32;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+        g.addColorStop(0, `rgba(${c},${.22 * energy})`);
+        g.addColorStop(.45, `rgba(${c2},${.08 * energy})`);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       }
-      if (P.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0,0,W,H); }
+      let active = energy > .01;
+      L.forEach(l => {
+        const d = Math.hypot(l.x - x, l.y - y), near = inside ? Math.max(0, 1 - d / 170) : 0;
+        if (near > l.k) { l.k = near; l.c = c; } else l.k *= .985;
+        if (l.k > .002) active = true;
+        const out = mix([237,237,234], l.c, Math.min(1, l.k * 1.3));
+        l.el.style.color = `rgb(${out})`;
+      });
+      if (active) requestAnimationFrame(frame); else { running = false; ctx.clearRect(0,0,W,H); }
     };
-    const colour = (el) => {
-      if (!el || !el.classList || !el.classList.contains('l') || el.classList.contains('on')) return;
-      el.classList.add('on'); el.style.color = C[ci % C.length]; ci++; lit++; update();
-      if (lit === total && !done) {
-        done = true; game.classList.add('done');
-        msg.innerHTML = 'You coloured it in. Now let’s make something together: <a href="#contact">get in touch</a>';
-        const r = hero.getBoundingClientRect(), b = h1.getBoundingClientRect();
-        for (let k = 0; k < 6; k++) setTimeout(() => spawn(b.left - r.left + Math.random() * b.width, b.top - r.top + Math.random() * b.height, reduce ? 6 : 28, reduce ? 2 : 9, true), k * 120);
-      }
-    };
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
     hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (!reduce) {
-        if (lx !== null) {
-          const d = Math.hypot(x - lx, y - ly), steps = Math.min(6, Math.ceil(d / 14));
-          for (let s = 1; s <= steps; s++) spawn(lx + (x - lx) * s / steps, ly + (y - ly) * s / steps, 1, .8, false);
-        }
-        lx = x; ly = y; ci = (ci + (Math.random() < .08 ? 1 : 0));
-      }
-      colour(document.elementFromPoint(e.clientX, e.clientY));
+      const r = hero.getBoundingClientRect(), nx = e.clientX - r.left, ny = e.clientY - r.top;
+      if (x < -900) { x = nx; y = ny; }
+      hue = (hue + Math.hypot(nx - tx, ny - ty) / 900) % C.length;
+      tx = nx; ty = ny; inside = true; kick();
     });
-    hero.addEventListener('pointerleave', () => { lx = ly = null; });
-    // keyboard users can colour it in too
-    h1.tabIndex = 0;
-    h1.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); letters.filter(l => !l.classList.contains('on')).slice(0, 4).forEach(colour); } });
-    update();
+    hero.addEventListener('pointerleave', () => { inside = false; kick(); });
+    if (reduce) { /* no moving light; letters still tint gently */ }
   })();
 
   $('#copy').addEventListener('click', async e => {
