@@ -27,7 +27,7 @@ nav a:hover{color:var(--mute)}
 .hero{min-height:100vh;min-height:100svh;padding:7.5rem var(--pad) 0;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .hero > *:not(canvas){position:relative;z-index:1}
 #ink{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.hero > .egg{position:absolute;z-index:0;right:10vw;top:22vh;width:clamp(5.5rem,7.5vw,7.5rem);aspect-ratio:200/160;pointer-events:none;opacity:.006;color:var(--fg)}
+.hero > .egg{position:absolute;z-index:0;right:10vw;top:22vh;width:clamp(5.5rem,7.5vw,7.5rem);aspect-ratio:200/160;pointer-events:none;opacity:.05;color:var(--fg)}
 .egg svg{width:100%;height:100%;overflow:visible}
 .egg path,.egg circle{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .egg .dot{fill:currentColor;stroke:none}
@@ -514,9 +514,9 @@ footer .mail:hover{border-color:var(--fg)}
       // Easter egg: the face shows through where the light falls
       eggMeasure();
       const now = performance.now(), dt = now - last; last = now;
-      const de = Math.hypot(x - ex, y - ey), near = inside ? Math.max(0, 1 - de / (er * 1.4)) : 0;
+      const de = Math.hypot(x - ex, y - ey), near = inside ? Math.max(0, 1 - de / Math.max(er * 4, 260)) : 0;
       eg += (near - eg) * .06;
-      egg.style.opacity = (.006 + .75 * eg * eg).toFixed(3); egg.style.color = `rgb(${mix([237,237,234], c, .55)})`;
+      egg.style.opacity = (.05 + .8 * Math.min(1, eg * 1.4)).toFixed(3); egg.style.color = `rgb(${mix([237,237,234], c, .55)})`;
       if (eg > .01) active = true;
       const dp = Math.hypot(tx - ex, ty - ey);
       if (shown) dwell = 0; else if (inside && dp < er * 1.1) dwell += dt; else dwell = Math.max(0, dwell - dt * 2);
