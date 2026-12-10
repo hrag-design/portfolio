@@ -31,6 +31,7 @@ nav a:hover{color:var(--mute)}
 .egg svg{width:100%;height:100%;overflow:visible}
 .egg path,.egg circle{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .egg .dot{fill:currentColor;stroke:none}
+.egg .hair{fill:currentColor}
 .egg .lid{transform-box:view-box;transform-origin:44px 124px;transition:transform .45s cubic-bezier(.6,0,.4,1)}
 .egg.closed .lid{transform:rotate(101deg)}
 .egg .hands{animation:type .28s steps(2) infinite}
@@ -222,10 +223,10 @@ footer .mail:hover{border-color:var(--fg)}
         <path d="M172 90 L177 131 M158 124 H181"/>
         <path d="M146 92 C138 97 136 110 138 124"/><path d="M156 92 C164 100 166 112 164 124"/>
         <path d="M136 70 C134 58 142 50 152 51 C164 52 170 62 167 74 C165 84 158 89 150 89 C142 89 137 82 136 74 Z"/>
-        <path d="M136 64 C132 56 138 47 146 49 C147 42 157 41 160 47 C166 44 173 50 170 57 C175 60 173 68 168 69"/>
+        <path class="hair" d="M136 67 C134 58 137 50 143 46 C141 51 142 53 145 53 C150 45 162 43 170 49 C175 53 176 59 174 63 C177 66 176 72 171 75 C173 70 170 66 167 64 C164 57 158 53 151 53 C144 53 139 59 136 67 Z"/>
         <path d="M160 68 q5 -2 5 4 q0 5 -5 4"/>
         <path d="M137 71 q-4 4 0 6"/>
-        <path d="M138 79 C142 88 152 92 160 86"/>
+        <path class="hair" d="M138 79 C140 86 145 90.5 151 90.5 C157 90.5 162 87 164.5 81 C161 84.5 156.5 86 151 86 C146 86 141.5 83.5 138 79 Z"/><path d="M136 79 q4 -2 9 0"/>
         <circle class="dot eye" cx="141" cy="68" r="1.6"/>
         <g class="hands"><path d="M146 99 C136 106 126 114 117 120"/><path d="M117 120 l-6 2"/></g>
       </svg></div>
@@ -455,8 +456,7 @@ footer .mail:hover{border-color:var(--fg)}
     measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
     let tx = -999, ty = -999, x = -999, y = -999, hue = 0, energy = 0, inside = false, running = false;
     const egg = $('#egg'), found = $('#found'); let ex = 0, ey = 0, er = 1, eg = 0, dwell = 0, last = performance.now(), shown = false;
-    try { shown = sessionStorage.getItem('egg') === '1'; } catch (e) {}
-    const eggMeasure = () => { const r = hero.getBoundingClientRect(), b = egg.getBoundingClientRect(); ex = b.left - r.left + b.width / 2; ey = b.top - r.top + b.height / 2; er = b.width / 2; };
+        const eggMeasure = () => { const r = hero.getBoundingClientRect(), b = egg.getBoundingClientRect(); ex = b.left - r.left + b.width / 2; ey = b.top - r.top + b.height / 2; er = b.width / 2; };
     const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
     const col = h => { const i = Math.floor(h) % C.length, j = (i + 1) % C.length; return mix(C[i], C[j], h % 1); };
     const frame = () => {
@@ -480,15 +480,16 @@ footer .mail:hover{border-color:var(--fg)}
       eg += (near - eg) * .06;
       egg.style.opacity = (.006 + .75 * eg * eg).toFixed(3); egg.style.color = `rgb(${mix([237,237,234], c, .55)})`;
       if (eg > .01) active = true;
-      if (inside && de < er * .55) { dwell += dt; } else dwell = Math.max(0, dwell - dt);
+      const dp = Math.hypot(tx - ex, ty - ey);
+      if (inside && dp < er * 1.1) { dwell += dt; } else dwell = Math.max(0, dwell - dt * 2);
       if (!shown && dwell > 900) {
-        shown = true; try { sessionStorage.setItem('egg', '1'); } catch (e) {}
+        shown = true; dwell = 0;
         const hr = hero.getBoundingClientRect(), eb = egg.getBoundingClientRect();
         found.style.left = (eb.left - hr.left + eb.width * .76) + 'px';
         found.style.top = (eb.top - hr.top + eb.height * .22 - 10) + 'px';
         egg.classList.add('closed'); found.classList.add('on');
         setTimeout(() => found.classList.remove('on'), 4500);
-        setTimeout(() => egg.classList.remove('closed'), 6000);
+        setTimeout(() => { egg.classList.remove('closed'); setTimeout(() => { shown = false; }, 1500); }, 6000);
       }
       L.forEach(l => {
         const d = Math.hypot(l.x - x, l.y - y), near = inside ? Math.max(0, 1 - d / 170) : 0;
