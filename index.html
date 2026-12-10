@@ -38,6 +38,8 @@ nav a:hover{color:var(--mute)}
 .egg.closed .hands{animation:none}
 .egg .eye{transition:transform .3s}
 .egg.closed .eye{transform:translateX(4px)}
+.egg svg{transition:transform .7s cubic-bezier(.5,0,.75,0),opacity .7s}
+.egg.leaving svg{transform:translateX(40%);opacity:0}
 @keyframes type{50%{transform:translateY(-1.5px)}}
 .hero > .found{position:absolute;z-index:2;left:0;top:0;white-space:nowrap;font-size:.9rem;line-height:1.3;color:var(--fg);background:rgba(18,18,18,.9);border:1px solid var(--line);border-radius:.8rem;padding:.55rem .8rem;opacity:0;transform:translate(-50%,calc(-100% + 6px));transition:opacity .5s,transform .5s;pointer-events:none}
 .hero > .found::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
@@ -230,7 +232,7 @@ footer .mail:hover{border-color:var(--fg)}
         <circle class="dot eye" cx="141" cy="68" r="1.6"/>
         <g class="hands"><path d="M146 99 C136 106 126 114 117 120"/><path d="M117 120 l-6 2"/></g>
       </svg></div>
-    <p class="found" id="found" role="status">Hey, don’t you have a portfolio to look at?</p>
+    <p class="found" id="found" role="status"></p>
     <h1 id="headline" aria-label="Content Designer &amp; Visual Storyteller">Content Designer &amp; Visual Storyteller</h1>
     <div class="intro">
       <span class="k">Based in Amsterdam</span>
@@ -456,7 +458,43 @@ footer .mail:hover{border-color:var(--fg)}
     measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
     let tx = -999, ty = -999, x = -999, y = -999, hue = 0, energy = 0, inside = false, running = false;
     const egg = $('#egg'), found = $('#found'); let ex = 0, ey = 0, er = 1, eg = 0, dwell = 0, last = performance.now(), shown = false;
-        const eggMeasure = () => { const r = hero.getBoundingClientRect(), b = egg.getBoundingClientRect(); ex = b.left - r.left + b.width / 2; ey = b.top - r.top + b.height / 2; er = b.width / 2; };
+        // the hide-and-seek game
+    const spots = [{r: '10vw', t: '22vh'}, {r: '30vw', t: '47vh'}, {r: '6vw', t: '55vh'}, {r: '60vw', t: '49vh'}];
+    let spot = 0, caught = 0, moves = 0;
+    const say = (text, ms) => {
+      found.textContent = text;
+      const hr = hero.getBoundingClientRect(), eb = egg.getBoundingClientRect();
+      found.style.left = (eb.left - hr.left + eb.width * .76) + 'px';
+      found.style.top = (eb.top - hr.top + eb.height * .22 - 10) + 'px';
+      found.classList.add('on'); setTimeout(() => found.classList.remove('on'), ms);
+    };
+    const catchHim = () => {
+      caught++;
+      const canMove = innerWidth > 860;
+      egg.classList.add('closed');
+      if (canMove && caught >= 3 && moves >= spots.length - 1) {
+        say('Fine, you win. Go enjoy the portfolio.', 4500);
+        caught = 0; moves = 0;
+        setTimeout(() => { egg.classList.remove('closed'); setTimeout(() => { shown = false; }, 1500); }, 6000);
+      } else if (canMove && caught >= 3) {
+        say('Okay, that’s it. I’m moving.', 2200);
+        setTimeout(() => egg.classList.add('leaving'), 2300);
+        setTimeout(() => {
+          spot = (spot + 1) % spots.length; moves++; caught = 0;
+          egg.style.right = spots[spot].r; egg.style.top = spots[spot].t;
+          egg.classList.remove('closed');
+          requestAnimationFrame(() => egg.classList.remove('leaving'));
+          setTimeout(() => { shown = false; }, 800);
+        }, 3100);
+      } else {
+        const lines = moves > 0
+          ? ['Found me again? Don’t you have a portfolio to look at?', 'Seriously, I’m trying to work here.']
+          : ['Hey, don’t you have a portfolio to look at?', 'Seriously, I’m trying to work here.'];
+        say(lines[Math.min(caught, 2) - 1] || lines[1], 4000);
+        setTimeout(() => { egg.classList.remove('closed'); setTimeout(() => { shown = false; }, 1200); }, 5000);
+      }
+    };
+    const eggMeasure = () => { const r = hero.getBoundingClientRect(), b = egg.getBoundingClientRect(); ex = b.left - r.left + b.width / 2; ey = b.top - r.top + b.height / 2; er = b.width / 2; };
     const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
     const col = h => { const i = Math.floor(h) % C.length, j = (i + 1) % C.length; return mix(C[i], C[j], h % 1); };
     const frame = () => {
@@ -481,15 +519,9 @@ footer .mail:hover{border-color:var(--fg)}
       egg.style.opacity = (.006 + .75 * eg * eg).toFixed(3); egg.style.color = `rgb(${mix([237,237,234], c, .55)})`;
       if (eg > .01) active = true;
       const dp = Math.hypot(tx - ex, ty - ey);
-      if (inside && dp < er * 1.1) { dwell += dt; } else dwell = Math.max(0, dwell - dt * 2);
+      if (shown) dwell = 0; else if (inside && dp < er * 1.1) dwell += dt; else dwell = Math.max(0, dwell - dt * 2);
       if (!shown && dwell > 900) {
-        shown = true; dwell = 0;
-        const hr = hero.getBoundingClientRect(), eb = egg.getBoundingClientRect();
-        found.style.left = (eb.left - hr.left + eb.width * .76) + 'px';
-        found.style.top = (eb.top - hr.top + eb.height * .22 - 10) + 'px';
-        egg.classList.add('closed'); found.classList.add('on');
-        setTimeout(() => found.classList.remove('on'), 4500);
-        setTimeout(() => { egg.classList.remove('closed'); setTimeout(() => { shown = false; }, 1500); }, 6000);
+        shown = true; dwell = 0; catchHim();
       }
       L.forEach(l => {
         const d = Math.hypot(l.x - x, l.y - y), near = inside ? Math.max(0, 1 - d / 170) : 0;
