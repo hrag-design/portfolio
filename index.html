@@ -195,10 +195,11 @@ footer .mail:hover{border-color:var(--fg)}
   .pg{columns:2}
   .svc li{flex-direction:column;gap:.2rem}
   .svc li span{text-align:left}
-  .now{display:none}
+  .now{left:0;right:0;top:var(--navh,3.4rem);bottom:auto;border-radius:0;border-width:0 0 1px;padding:.6rem var(--pad);font-size:.9rem;transform:translateY(-6px);background:rgba(18,18,18,.88)}
   .ch-head{aspect-ratio:16/9}
   .ch-head::after{display:none}
-  .ch-title{position:static;padding:1.2rem var(--pad) 0}
+  .ch-head{display:flex;flex-direction:column}
+  .ch-title{position:static;order:-1;padding:2.6rem var(--pad) 1.2rem}
   .ch-head{overflow:visible;aspect-ratio:auto}
   .ch-img{position:relative;aspect-ratio:16/9}
   .fg.cov{object-fit:contain}
@@ -374,6 +375,8 @@ footer .mail:hover{border-color:var(--fg)}
   const reel = $('.reel'), track = $('#track');
   const heads = $$('.ch-head'), chapters = $$('.chapter');
   const now = $('#now');
+  const setNav = () => document.documentElement.style.setProperty('--navh', document.querySelector('nav').offsetHeight + 'px');
+  setNav(); addEventListener('resize', setNav);
   const desktop = () => innerWidth > 860;
 
   function sizeReel(){
@@ -403,7 +406,8 @@ footer .mail:hover{border-color:var(--fg)}
 
     // current chapter label
     let cur = null;
-    for (const c of chapters) { const b = c.getBoundingClientRect(); if (b.top < innerHeight * .5 && b.bottom > innerHeight * .5) cur = c; }
+    const line = innerWidth > 860 ? innerHeight * .5 : 150;
+    for (const c of chapters) { const b = c.getBoundingClientRect(); if (b.top < line && b.bottom > line) cur = c; }
     if (cur) { now.querySelector('.nm').textContent = cur.dataset.name; }
     now.classList.toggle('on', !!cur);
   }
