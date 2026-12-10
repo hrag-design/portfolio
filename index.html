@@ -27,13 +27,16 @@ nav a:hover{color:var(--mute)}
 .hero{min-height:100vh;min-height:100svh;padding:7.5rem var(--pad) 0;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .hero > *:not(canvas){position:relative;z-index:1}
 #ink{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.hero > .egg{position:absolute;z-index:0;right:7vw;top:16vh;width:clamp(12rem,24vw,26rem);aspect-ratio:1;pointer-events:none;opacity:.006;mix-blend-mode:screen;
-  -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
-.egg img{width:100%;height:100%;object-fit:cover;background:none}
-.hero > .found{position:absolute;z-index:2;right:7vw;top:calc(16vh + clamp(12rem,24vw,26rem) + .5rem);max-width:22rem;font-size:.95rem;line-height:1.4;color:var(--fg);
+.hero > .egg{position:absolute;z-index:0;right:9vw;top:18vh;width:clamp(10rem,17vw,17rem);aspect-ratio:1;pointer-events:none;opacity:.006;color:var(--fg)}
+.egg svg{width:100%;height:100%;overflow:visible}
+.egg path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.egg .arm{transform-origin:148px 170px}
+.egg.wave .arm{animation:wave .9s ease-in-out 3}
+@keyframes wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}65%{transform:rotate(10deg)}}
+.hero > .found{position:absolute;z-index:2;right:7vw;top:calc(18vh + clamp(10rem,17vw,17rem) + .8rem);max-width:22rem;font-size:.95rem;line-height:1.4;color:var(--fg);
   background:rgba(18,18,18,.85);border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s;pointer-events:none}
 .hero > .found.on{opacity:1;transform:none}
-@media (max-width:860px){.hero > .egg{right:-6vw;top:auto;bottom:24vh;width:62vw}.hero > .found{right:var(--pad);left:var(--pad);top:auto;bottom:18vh}}
+@media (max-width:860px){.hero > .egg{right:6vw;top:auto;bottom:26vh;width:40vw}.hero > .found{right:var(--pad);left:var(--pad);top:auto;bottom:18vh}}
 .hero h1 .w{white-space:nowrap;display:inline-block}
 .hero h1 .l{display:inline-block}
 .hero h1{font-weight:400;font-size:clamp(2.9rem,8.6vw,9.6rem);line-height:.94;letter-spacing:-.045em;max-width:14ch}
@@ -207,7 +210,28 @@ footer .mail:hover{border-color:var(--fg)}
 <main id="top">
   <section class="hero">
     <canvas id="ink" aria-hidden="true"></canvas>
-    <div class="egg" id="egg" aria-hidden="true"><img src="img/egg.jpg" alt=""></div>
+    <div class="egg" id="egg" aria-hidden="true"><svg viewBox="0 0 200 200" role="presentation">
+        <g class="body">
+          <path d="M70 70 C66 100 74 128 100 136 C128 142 140 118 138 92 C136 70 122 58 102 58 C86 58 74 62 70 70 Z"/>
+          <path d="M68 78 C59 66 65 50 78 53 C76 40 91 35 97 46 C101 34 117 34 119 46 C127 38 141 45 136 57 C147 59 146 73 138 79"/>
+          <path d="M138 92 C146 88 148 102 139 104"/>
+          <path d="M86 82 q6 -4 12 -1"/><path d="M110 81 q6 -3 12 1"/>
+          <path d="M88 91 q4 -4 8 0"/><path d="M112 91 q4 -4 8 0"/>
+          <path d="M104 94 q-4 10 2 12"/>
+          <path d="M91 113 q8 -6 14 -2 q6 -4 15 2"/>
+          <path d="M96 119 q8 7 17 0"/>
+          <path d="M73 102 C76 129 91 143 104 143 C119 143 133 130 137 109"/>
+          <path d="M80 118 l3 4 M88 130 l2 4 M120 131 l-2 4 M129 119 l-3 4"/>
+          <path d="M93 142 L91 152 M117 141 L119 152"/>
+          <path d="M58 194 C60 168 75 154 92 152 L120 152 C132 154 142 160 148 170"/>
+          <path d="M97 152 L106 166 L116 152"/>
+        </g>
+        <g class="arm">
+          <path d="M148 170 C158 160 164 144 165 126"/>
+          <path d="M160 127 C157 112 161 103 168 105 C169 97 177 98 177 105 C181 99 189 103 185 112 C188 119 182 127 173 128 C168 129 163 129 160 127 Z"/>
+          <path d="M186 86 l8 -8 M193 99 l10 -2 M176 84 l2 -10"/>
+        </g>
+      </svg></div>
     <p class="found" id="found" role="status">Hey, you found the Easter egg. Now go on, enjoy the portfolio.</p>
     <h1 id="headline" aria-label="Content Designer &amp; Visual Storyteller">Content Designer &amp; Visual Storyteller</h1>
     <div class="intro">
@@ -457,12 +481,12 @@ footer .mail:hover{border-color:var(--fg)}
       const now = performance.now(), dt = now - last; last = now;
       const de = Math.hypot(x - ex, y - ey), near = inside ? Math.max(0, 1 - de / (er * 1.4)) : 0;
       eg += (near - eg) * .06;
-      egg.style.opacity = (.006 + .38 * eg * eg).toFixed(3);
+      egg.style.opacity = (.006 + .75 * eg * eg).toFixed(3); egg.style.color = `rgb(${mix([237,237,234], c, .55)})`;
       if (eg > .01) active = true;
       if (inside && de < er * .55) { dwell += dt; } else dwell = Math.max(0, dwell - dt);
       if (!shown && dwell > 900) {
         shown = true; try { sessionStorage.setItem('egg', '1'); } catch (e) {}
-        found.classList.add('on'); setTimeout(() => found.classList.remove('on'), 5000);
+        found.classList.add('on'); egg.classList.add('wave'); setTimeout(() => found.classList.remove('on'), 5000);
       }
       L.forEach(l => {
         const d = Math.hypot(l.x - x, l.y - y), near = inside ? Math.max(0, 1 - d / 170) : 0;
