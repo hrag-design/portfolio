@@ -461,7 +461,7 @@ footer .mail:hover{border-color:var(--fg)}
     const egg = $('#egg'), found = $('#found'); let ex = 0, ey = 0, er = 1, eg = 0, dwell = 0, last = performance.now(), shown = false;
         // the hide-and-seek game
     const spots = [{r: '10vw', t: '22vh'}, {r: '30vw', t: '47vh'}, {r: '6vw', t: '55vh'}, {r: '60vw', t: '49vh'}];
-    let spot = 0, caught = 0, moves = 0;
+    let spot = 0, caught = 0, moves = 0, base = .05;
     const say = (text, ms) => {
       found.textContent = text;
       const hr = hero.getBoundingClientRect(), eb = egg.getBoundingClientRect();
@@ -481,7 +481,7 @@ footer .mail:hover{border-color:var(--fg)}
         say('Okay, that’s it. I’m moving.', 2200);
         setTimeout(() => egg.classList.add('leaving'), 2300);
         setTimeout(() => {
-          spot = (spot + 1) % spots.length; moves++; caught = 0;
+          spot = (spot + 1) % spots.length; moves++; caught = 0; base = .008;
           egg.style.right = spots[spot].r; egg.style.top = spots[spot].t;
           egg.classList.remove('closed');
           requestAnimationFrame(() => egg.classList.remove('leaving'));
@@ -517,7 +517,7 @@ footer .mail:hover{border-color:var(--fg)}
       const now = performance.now(), dt = now - last; last = now;
       const de = Math.hypot(x - ex, y - ey), near = inside ? Math.max(0, 1 - de / Math.max(er * 4, 260)) : 0;
       eg += (near - eg) * .06;
-      egg.style.opacity = (.05 + .8 * Math.min(1, eg * 1.4)).toFixed(3); egg.style.color = `rgb(${mix([237,237,234], c, .55)})`;
+      egg.style.opacity = (base + .8 * Math.min(1, eg * 1.4)).toFixed(3); egg.style.color = `rgb(${mix([237,237,234], c, .55)})`;
       if (eg > .01) active = true;
       const dp = Math.hypot(tx - ex, ty - ey);
       if (shown) dwell = 0; else if (inside && dp < er * 1.1) dwell += dt; else dwell = Math.max(0, dwell - dt * 2);
